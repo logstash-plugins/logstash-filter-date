@@ -33,6 +33,16 @@ public class TAI64NParser implements TimestampParser {
   public Instant parse(String value) {
     int offset = value.startsWith("@") ? 1 : 0;
 
+    // 8 bytes of seconds + 4 bytes of nanoseconds, each byte as 2 hex chars.
+    if (value.length() < 24 + offset) {
+      throw new IllegalArgumentException("Invalid TAI64N value (" + value + "): expected at least 24 hex characters, optionally prefixed with '@'.");
+    }
+    for (int i = offset; i < 24 + offset; i++) {
+      if (Character.digit(value.charAt(i), 16) < 0 || value.charAt(i) == '+' || value.charAt(i) == '-') {
+        throw new IllegalArgumentException("Invalid TAI64N value (" + value + "): expected hexadecimal characters.");
+      }
+    }
+
     // https://cr.yp.to/libtai/tai64.html
     // First 8 bytes (16 hex chars) of TAI64N are seconds. TAI64's unix epoch is at 2^62.
     long secondsSinceEpoch = Long.parseLong(value.substring(offset, 16 + offset), 16) & ((1L << 62) - 1);

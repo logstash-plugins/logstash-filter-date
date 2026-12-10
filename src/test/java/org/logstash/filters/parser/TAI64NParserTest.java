@@ -51,6 +51,38 @@ public class TAI64NParserTest {
     assertEquals(withoutTz, withTz);
   }
 
+  // Rejection of malformed strings, so DateFilter can tag the event with _dateparsefailure
+
+  @Test(expected = IllegalArgumentException.class)
+  public void rejectsEmptyString() {
+    new TAI64NParser().parse("");
+  }
+
+  @Test(expected = IllegalArgumentException.class)
+  public void rejectsShortString() {
+    new TAI64NParser().parse("12345678");
+  }
+
+  @Test(expected = IllegalArgumentException.class)
+  public void rejectsShortStringWithAtPrefix() {
+    new TAI64NParser().parse("@4000000050d506482dbdf0");
+  }
+
+  @Test(expected = IllegalArgumentException.class)
+  public void rejectsAtPrefixOnly() {
+    new TAI64NParser().parse("@");
+  }
+
+  @Test(expected = IllegalArgumentException.class)
+  public void rejectsNonHexString() {
+    new TAI64NParser().parse("zz00000050d506482dbdf024");
+  }
+
+  @Test(expected = IllegalArgumentException.class)
+  public void rejectsSignedHexString() {
+    new TAI64NParser().parse("+000000050d506482dbdf024");
+  }
+
   // Rejection of non-string inputs
 
   @Test(expected = IllegalArgumentException.class)

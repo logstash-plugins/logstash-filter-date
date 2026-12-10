@@ -178,6 +178,13 @@ RUBY_ENGINE == "jruby" and describe LogStash::Filters::Date do
     sample({"t" => "4000000050d506482dbdf024"}) do
       insist { subject.timestamp.time } == Time.iso8601("2012-12-22T01:00:46.767Z").utc
     end
+
+    # https://github.com/logstash-plugins/logstash-filter-date/issues/130
+    ["12345678", "", "@", "@4000000050d506482dbdf0", "not-a-tai64n-value-at-all"].each do |bad|
+      sample({"t" => bad}) do
+        insist { subject.get("tags") } == ["_dateparsefailure"]
+      end
+    end
   end
 
   describe "accept match config option with hash value (LOGSTASH-735)" do
