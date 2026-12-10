@@ -1,5 +1,5 @@
 ## 3.2.2
-  - Fix: malformed or too short `TAI64N` values no longer crash the pipeline with `StringIndexOutOfBoundsException`; the event is tagged with `_dateparsefailure` instead [#130](https://github.com/logstash-plugins/logstash-filter-date/issues/130)
+  - Fix: malformed or too short `TAI64N` values no longer crash the pipeline with `StringIndexOutOfBoundsException`; the event is tagged with `_dateparsefailure` instead [#169](https://github.com/logstash-plugins/logstash-filter-date/pull/169)
 
 ## 3.2.1
   - Fix date syntax docs list formatting [#166](https://github.com/logstash-plugins/logstash-filter-date/pull/166)
